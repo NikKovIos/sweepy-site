@@ -258,3 +258,32 @@ dialog button:hover{background:#ffffff15}
  html:not(:has(dialog[open])){scroll-snap-type:y proximity}
  #reviews{scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:clamp(58px,11svh,100px)}
 }
+
+/* Site analytics */
+footer .metrics-info{padding:10px 0}
+.metrics-info:hover,#metrics-settings a:hover{color:var(--mint)}
+#metrics-notice{position:fixed;z-index:10;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(670px,calc(100% - 24px));padding:10px 14px 10px 18px;font-size:14px;line-height:1.42;background:#1c2034f7;border:1px solid #ffffff30;border-radius:20px;box-shadow:0 6px 36px #0006;backdrop-filter:blur(16px)}
+#metrics-notice:not([hidden]){display:flex;align-items:center;gap:14px}
+#metrics-notice p{margin:0;color:#e8eaf5;font:inherit}
+#metrics-notice .metrics-info,#metrics-settings a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+#metrics-notice div{display:flex;align-items:center;gap:6px}
+#metrics-notice div button,#metrics-toggle{padding:10px 14px;border-radius:13px;font-weight:600;background:#ffffff10;white-space:nowrap;min-height:42px}
+#metrics-notice div #metrics-ok{background:var(--mint);color:#082620}
+#metrics-settings{width:min(460px,94vw);padding:24px;line-height:1.5;color:#f8f9ff}
+#metrics-settings h2{margin:0 36px 16px 0;font-size:24px;line-height:1.3}
+#metrics-settings p{font-size:15px;color:#d4d8ee;margin:0 0 14px}
+#metrics-settings a{display:block;width:fit-content;padding:6px 0;font-size:14px}
+#metrics-close{position:absolute;right:10px;top:15px;font-size:27px}
+#metrics-settings div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;border-top:1px solid var(--line);padding-top:18px;font-size:15px}
+#metrics-toggle{width:auto;height:auto}
+#metrics-toggle[hidden]{display:none}
+#metrics-settings #metrics-warning{color:#ffd8a1;margin:14px 0 0}
+body:has(#metrics-notice:not([hidden])) footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+@media(max-width:620px){
+ #metrics-notice{font-size:13px;padding:10px 12px;width:calc(100% - 16px);border-radius:16px;bottom:max(6px,env(safe-area-inset-bottom))}
+ #metrics-notice:not([hidden]){display:block}
+ #metrics-notice div{margin-top:7px}
+ #metrics-notice div button{flex:1;padding:8px 10px}
+ body:has(#metrics-notice:not([hidden])) footer{padding-bottom:calc(165px + env(safe-area-inset-bottom))}
+ body:has(#feedback:focus-within) #metrics-notice:not([hidden]){display:none}
+}
