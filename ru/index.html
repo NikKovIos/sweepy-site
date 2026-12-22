@@ -37,7 +37,7 @@
     "description": "Бесплатная загрузка. Есть встроенные покупки."
   }
 }</script>
-<link rel="icon" href="../icon.png"><link rel="stylesheet" href="../style.css?v=10"><script defer src="../demo.js?v=8"></script><script defer src="../analytics.js?v=1"></script></head><body>
+<link rel="icon" href="../icon.png"><link rel="stylesheet" href="../style.css?v=11"><script defer src="../demo.js?v=8"></script><script defer src="../analytics.js?v=2"></script></head><body>
 
 <header><a class="brand" href="#"><img width="42" height="42" src="../icon.png" alt="">Sweepy</a>
 <nav><a href="#reviews">Отзывы</a><a href="#how">Как работает</a><a href="#pro">Pro</a><a href="#help">Помощь</a></nav>
@@ -51,7 +51,13 @@
 <div class="buttons"><a class="store" data-install="hero" href="https://apps.apple.com/ru/app/id6800871397?pt=119198859&amp;ct=sweepy_website&amp;mt=8"><img src="../store-ru.svg" alt="Загрузить в App Store"></a>
 <a class="rating" href="#reviews" aria-label="Отзывы о Sweepy. 5 из 5, 17 оценок в России"><strong>5,0 <span aria-hidden="true" class="stars">★★★★★</span></strong><span>17 оценок <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></span></a>
 </div>
-<small>iPhone · iPad · iOS 18+</small></div>
+<small>iPhone · iPad · iOS 18+</small>
+<aside id="metrics-notice" aria-label="Аналитика сайта" hidden>
+  <p><button type="button" class="metrics-info" aria-label="Яндекс Метрика, подробнее" aria-haspopup="dialog" aria-controls="metrics-settings" hidden>Яндекс Метрика</button> использует cookie для статистики сайта.</p>
+  <button type="button" id="metrics-off">Отключить</button>
+  <button type="button" id="metrics-ok" aria-label="Скрыть уведомление об аналитике"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+</aside>
+</div>
 <div class="stage"><div class="phone" role="group" aria-label="Демо со снимками из примера" tabindex="0">
 <div id="pic"><img draggable="false" alt="Горная долина" src="../287.jpg" fetchpriority="high"></div>
 <div class="status"><span>9:41</span><b></b><svg aria-hidden="true" width="38" height="12" viewBox="0 0 38 12" fill="white"><path d="M0 10V7h2v3zm4 0V5h2v5zm4 0V3h2v7zm4 0V1h2v9z"/><rect x="18" y="1.5" width="17" height="9" rx="2.5" fill="none" stroke="white"/><rect x="20" y="3.5" width="13" height="5" rx="1"/><path d="M37 4v4" stroke="white"/></svg></div>
@@ -116,10 +122,6 @@
 <div class="pager"><button id="previous" aria-label="Предыдущий экран"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <a data-install="gallery" href="https://apps.apple.com/ru/app/id6800871397?pt=119198859&amp;ct=sweepy_website&amp;mt=8">Открыть в App Store <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 <button id="next" aria-label="Следующий экран"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></dialog>
-<aside id="metrics-notice" aria-label="Аналитика сайта" hidden>
-  <p>Яндекс Метрика использует cookie, чтобы считать посещения и переходы в App Store. <button type="button" class="metrics-info" aria-haspopup="dialog" aria-controls="metrics-settings" hidden>Подробнее</button></p>
-  <div><button id="metrics-off">Отключить</button><button id="metrics-ok">Понятно</button></div>
-</aside>
 <dialog id="metrics-settings" aria-labelledby="metrics-title">
   <button type="button" id="metrics-close" aria-label="Закрыть">×</button>
   <h2 id="metrics-title">Аналитика сайта</h2>

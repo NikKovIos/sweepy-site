@@ -8,6 +8,12 @@
   const status = byId('metrics-status');
   const toggle = byId('metrics-toggle');
   const warning = byId('metrics-warning');
+  // On direct links, keep the notice in view without covering the requested section.
+  const entry = location.hash.slice(1);
+  if (['help', 'reviews', 'how', 'pro', 'contact'].includes(entry)) {
+    byId(entry).prepend(notice);
+  }
+
   let active = false;
   let queue;
   let temporaryChoice;
@@ -67,7 +73,7 @@
     const enabled = !blocked && choice !== 'off';
     if (enabled) start();
     else stop();
-    notice.hidden = !live || blocked || Boolean(choice) || settings.open;
+    notice.hidden = !live || blocked || Boolean(choice);
     status.textContent = blocked ? status.dataset.blocked : enabled ? status.dataset.on : status.dataset.off;
     toggle.hidden = blocked;
     toggle.textContent = enabled ? toggle.dataset.off : toggle.dataset.on;
@@ -87,10 +93,7 @@
 
   for (const button of document.querySelectorAll('.metrics-info')) {
     button.hidden = !live;
-    button.addEventListener('click', () => {
-      settings.showModal();
-      notice.hidden = true;
-    });
+    button.addEventListener('click', () => settings.showModal());
   }
   settings.addEventListener('close', applyChoice);
   byId('metrics-close').onclick = () => settings.close();

@@ -37,7 +37,7 @@
     "description": "Free download with in-app purchases."
   }
 }</script>
-<link rel="icon" href="../icon.png"><link rel="stylesheet" href="../style.css?v=10"><script defer src="../demo.js?v=8"></script><script defer src="../analytics.js?v=1"></script></head><body>
+<link rel="icon" href="../icon.png"><link rel="stylesheet" href="../style.css?v=11"><script defer src="../demo.js?v=8"></script><script defer src="../analytics.js?v=2"></script></head><body>
 
 <header><a class="brand" href="#"><img width="42" height="42" src="../icon.png" alt="">Sweepy</a>
 <nav><a href="#reviews">Reviews</a><a href="#how">How it works</a><a href="#pro">Pro</a><a href="#help">Help</a></nav>
@@ -51,7 +51,13 @@
 <div class="buttons"><a class="store" data-install="hero" href="https://apps.apple.com/us/app/id6800871397?pt=119198859&amp;ct=sweepy_website&amp;mt=8"><img src="../store-en.svg" alt="Download on the App Store"></a>
 <a class="rating" href="#reviews" aria-label="Sweepy reviews. 5 out of 5, 5 US ratings"><strong>5.0 <span aria-hidden="true" class="stars">★★★★★</span></strong><span>5 US ratings <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></span></a>
 </div>
-<small>iPhone · iPad · iOS 18+</small></div>
+<small>iPhone · iPad · iOS 18+</small>
+<aside id="metrics-notice" aria-label="Site analytics" hidden>
+  <p><button type="button" class="metrics-info" aria-label="Yandex Metrica details" aria-haspopup="dialog" aria-controls="metrics-settings" hidden>Yandex Metrica</button> uses cookies for site analytics.</p>
+  <button type="button" id="metrics-off">Turn off</button>
+  <button type="button" id="metrics-ok" aria-label="Dismiss analytics notice"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+</aside>
+</div>
 <div class="stage"><div class="phone" role="group" aria-label="Try swiping sample photos" tabindex="0">
 <div id="pic"><img draggable="false" alt="Mountain valley" src="../287.jpg" fetchpriority="high"></div>
 <div class="status"><span>9:41</span><b></b><svg aria-hidden="true" width="38" height="12" viewBox="0 0 38 12" fill="white"><path d="M0 10V7h2v3zm4 0V5h2v5zm4 0V3h2v7zm4 0V1h2v9z"/><rect x="18" y="1.5" width="17" height="9" rx="2.5" fill="none" stroke="white"/><rect x="20" y="3.5" width="13" height="5" rx="1"/><path d="M37 4v4" stroke="white"/></svg></div>
@@ -116,10 +122,6 @@
 <div class="pager"><button id="previous" aria-label="Previous screen"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <a data-install="gallery" href="https://apps.apple.com/us/app/id6800871397?pt=119198859&amp;ct=sweepy_website&amp;mt=8">View on the App Store <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 <button id="next" aria-label="Next screen"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></dialog>
-<aside id="metrics-notice" aria-label="Site analytics" hidden>
-  <p>Yandex Metrica uses cookies to count visits and clicks to the App Store. <button type="button" class="metrics-info" aria-haspopup="dialog" aria-controls="metrics-settings" hidden>Learn more</button></p>
-  <div><button id="metrics-off">Turn off</button><button id="metrics-ok">Got it</button></div>
-</aside>
 <dialog id="metrics-settings" aria-labelledby="metrics-title">
   <button type="button" id="metrics-close" aria-label="Close">×</button>
   <h2 id="metrics-title">Site analytics</h2>
