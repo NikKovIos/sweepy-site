@@ -37,7 +37,7 @@
     "description": "Бесплатная загрузка. Есть встроенные покупки."
   }
 }</script>
-<link rel="icon" href="../icon.png"><link rel="stylesheet" href="../style.css?v=12"><script defer src="../demo.js?v=8"></script><script defer src="../analytics.js?v=2"></script></head><body>
+<link rel="icon" href="../icon.png"><link rel="stylesheet" href="../style.css?v=13"><script defer src="../demo.js?v=9"></script><script defer src="../analytics.js?v=2"></script></head><body>
 
 <header><a class="brand" href="#"><img width="42" height="42" src="../icon.png" alt="">Sweepy</a>
 <nav><a href="#reviews">Отзывы</a><a href="#how">Как работает</a><a href="#pro">Pro</a><a href="#help">Помощь</a></nav>
@@ -110,8 +110,13 @@
 <form class="ym-disable-keys" id="feedback" hidden>
 <label>Почта для ответа<input type="email" autocomplete="email" id="reply" required placeholder="you@example.com"></label>
 <label>Сообщение<textarea id="message" rows="5" required></textarea></label>
-<button type="submit" aria-describedby="feedback-hint">Продолжить в почте ↗</button>
-<small id="feedback-hint">Мы подставим ваш текст. В&nbsp;почте нажмите «Отправить».</small>
+<button type="submit" aria-describedby="feedback-hint">Отправить ↗</button>
+<small id="feedback-hint" role="status" data-next="Чтобы завершить отправку, нажмите «Отправить» в почтовом приложении.">Письмо откроется в вашем почтовом приложении.</small>
+<div id="feedback-fallback" hidden>
+  <span>Почта не открылась?</span>
+  <button type="button" id="copy-message">Скопировать сообщение</button>
+  <small id="copy-status" role="status"></small>
+</div>
 </form></div></section>
 <div class="availability"><a class="store" data-install="footer" href="https://apps.apple.com/ru/app/id6800871397?pt=119198859&amp;ct=sweepy_website&amp;mt=8"><img src="../store-ru.svg" alt="Загрузить в App Store"></a><small>iPhone · iPad · iOS 18+</small></div>
 </main>

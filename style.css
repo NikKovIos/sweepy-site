@@ -127,8 +127,11 @@ details p{padding:0 0 20px}
 #contact p{font-size:17px}
 #feedback:not([hidden]),#feedback label{display:grid;gap:10px;min-width:0}
 #feedback input,#feedback textarea{font:inherit;width:100%;border:1px solid #ffffff36;border-radius:12px;background:#070a175c;padding:13px;color:white;resize:vertical;margin-bottom:6px}
-#feedback button{background:#83f1d0;color:#0f2230;font-weight:650;border-radius:12px;padding:14px}
+#feedback button[type="submit"]{background:#83f1d0;color:#0f2230;font-weight:650;border-radius:12px;padding:14px}
 #feedback small{text-wrap:balance;font-size:14px;line-height:1.45;color:#c3d1db}
+#feedback-fallback:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;font-size:14px;color:#c3d1db}
+#copy-message{min-height:44px;color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+#copy-status:not(:empty){flex-basis:100%}
 @media(max-width:780px){#contact{grid-template-columns:100%;gap:26px;padding:24px 16px}}
 #contact p{margin-bottom:14px}
 .availability{justify-content:center;gap:26px;padding-bottom:38px}

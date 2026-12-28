@@ -195,12 +195,20 @@ for(const [id,path] of [['undo','M9 4 3 10l6 6M3 10h10a7 7 0 0 1 7 7v2'],['trash
  document.getElementById(id).innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'
 }
 const feedback=$('#feedback'),message=$('#message')
+const feedbackHint=$('#feedback-hint'),initialHint=feedbackHint.textContent
+const fallback=$('#feedback-fallback'),copyStatus=$('#copy-status')
 function draftURL(){
  const subject=t('Обратная связь о Sweepy','Sweepy feedback')
  const body=message.value.trim().replace(/\r?\n/g,'\r\n')+'\r\n\r\n'+t('Почта для ответа: ','Reply email: ')+$('#reply').value.trim()
  return $('#contact a').href+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
 }
-message.oninput=()=>message.setCustomValidity('')
+feedback.oninput=()=>{
+ message.setCustomValidity('')
+ if(fallback.hidden)return
+ feedbackHint.textContent=initialHint
+ fallback.hidden=true
+ copyStatus.textContent=''
+}
 feedback.onsubmit=event=>{
  event.preventDefault()
  if(!message.value.trim()){
@@ -208,6 +216,22 @@ feedback.onsubmit=event=>{
  message.reportValidity()
  return
  }
+ feedbackHint.textContent=feedbackHint.dataset.next
+ fallback.hidden=false
+ copyStatus.textContent=''
+ fallback.scrollIntoView({block:'nearest'})
  location.href=draftURL()
+}
+$('#copy-message').onclick=async()=>{
+ const text=message.value
+ try{
+  await navigator.clipboard.writeText(text)
+  if(!fallback.hidden&&message.value===text)copyStatus.textContent=t('Сообщение скопировано.','Message copied.')
+ }catch{
+  if(fallback.hidden||message.value!==text)return
+  message.focus()
+  message.select()
+  copyStatus.textContent=t('Скопируйте текст из поля «Сообщение» вручную.','Copy the text from the Message field manually.')
+ }
 }
 feedback.hidden=false

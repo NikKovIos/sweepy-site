@@ -37,7 +37,7 @@
     "description": "Free download with in-app purchases."
   }
 }</script>
-<link rel="icon" href="../icon.png"><link rel="stylesheet" href="../style.css?v=12"><script defer src="../demo.js?v=8"></script><script defer src="../analytics.js?v=2"></script></head><body>
+<link rel="icon" href="../icon.png"><link rel="stylesheet" href="../style.css?v=13"><script defer src="../demo.js?v=9"></script><script defer src="../analytics.js?v=2"></script></head><body>
 
 <header><a class="brand" href="#"><img width="42" height="42" src="../icon.png" alt="">Sweepy</a>
 <nav><a href="#reviews">Reviews</a><a href="#how">How it works</a><a href="#pro">Pro</a><a href="#help">Help</a></nav>
@@ -110,8 +110,13 @@
 <form class="ym-disable-keys" id="feedback" hidden>
 <label>Your email<input type="email" autocomplete="email" id="reply" required placeholder="you@example.com"></label>
 <label>Message<textarea id="message" rows="5" required></textarea></label>
-<button type="submit" aria-describedby="feedback-hint">Open email app ↗</button>
-<small id="feedback-hint">Review your message in your email app, then tap Send.</small>
+<button type="submit" aria-describedby="feedback-hint">Send ↗</button>
+<small id="feedback-hint" role="status" data-next="To finish, tap Send in your email app.">Your draft will open in your email app.</small>
+<div id="feedback-fallback" hidden>
+  <span>Email app didn’t open?</span>
+  <button type="button" id="copy-message">Copy message</button>
+  <small id="copy-status" role="status"></small>
+</div>
 </form></div></section>
 <div class="availability"><a class="store" data-install="footer" href="https://apps.apple.com/us/app/id6800871397?pt=119198859&amp;ct=sweepy_website&amp;mt=8"><img src="../store-en.svg" alt="Download on the App Store"></a><small>iPhone · iPad · iOS 18+</small></div>
 </main>
