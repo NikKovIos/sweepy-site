@@ -194,33 +194,78 @@ draw()
 for(const [id,path] of [['undo','M9 4 3 10l6 6M3 10h10a7 7 0 0 1 7 7v2'],['trash','M5 5l14 14M5 19 19 5'],['keep','M3 12l6 6L21 5']]){
  document.getElementById(id).innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'
 }
-const feedback=$('#feedback'),message=$('#message')
-const feedbackHint=$('#feedback-hint'),initialHint=feedbackHint.textContent
+const feedback=$('#feedback'),message=$('#message'),reply=$('#reply')
+const feedbackHint=$('#feedback-hint'),submit=feedback.querySelector('[type=submit]')
 const fallback=$('#feedback-fallback'),copyStatus=$('#copy-status')
-function draftURL(){
- const subject=t('Обратная связь о Sweepy','Sweepy feedback')
- const body=message.value.trim().replace(/\r?\n/g,'\r\n')+'\r\n\r\n'+t('Почта для ответа: ','Reply email: ')+$('#reply').value.trim()
- return $('#contact a').href+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
-}
+const sendLabel=submit.textContent
+const preview=location.origin==='http://127.0.0.1:8787'
+const endpoint=preview?'/feedback/sweepy':'https://nikapi.mihalych-connect.ru/feedback/sweepy'
+let sending=false,requestID
 feedback.oninput=()=>{
+ if(sending)return
+ requestID=undefined
  message.setCustomValidity('')
- if(fallback.hidden)return
- feedbackHint.textContent=initialHint
+ reply.setCustomValidity('')
+ submit.disabled=false
+ submit.textContent=sendLabel
+ feedbackHint.textContent=''
  fallback.hidden=true
  copyStatus.textContent=''
+ $('#feedback-count').textContent=message.value.length+' / '+message.maxLength
 }
-feedback.onsubmit=event=>{
+feedback.onsubmit=async event=>{
  event.preventDefault()
+ if(sending||submit.disabled)return
  if(!message.value.trim()){
- message.setCustomValidity(t('Введите сообщение.','Enter a message.'))
- message.reportValidity()
- return
+  message.setCustomValidity(t('Введите сообщение.','Enter a message.'))
+  message.reportValidity()
+  return
  }
- feedbackHint.textContent=feedbackHint.dataset.next
- fallback.hidden=false
+ if(!reply.value.includes('.',reply.value.lastIndexOf('@'))){
+  reply.setCustomValidity(t('Проверьте адрес почты.','Check your email address.'))
+  reply.reportValidity()
+  return
+ }
+ sending=true
+ submit.disabled=true
+ reply.readOnly=message.readOnly=true
+ submit.textContent=t('Отправляем…','Sending…')
+ feedbackHint.textContent=''
+ fallback.hidden=true
  copyStatus.textContent=''
- fallback.scrollIntoView({block:'nearest'})
- location.href=draftURL()
+ const controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),20000)
+ let delivered=false
+ try{
+  requestID??=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
+  const response=await fetch(endpoint,{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',
+   signal:controller.signal,
+   body:JSON.stringify({id:requestID,email:reply.value.trim(),message:message.value.trim(),
+    language:ru?'ru':'en',website:$('#website').value})
+  })
+  if(response.status===429){
+   feedbackHint.textContent=t('Слишком много попыток. Попробуйте позже или напишите на почту.','Too many attempts. Try again later or send an email.')
+  }else if(response.status===400){
+   feedbackHint.textContent=t('Проверьте адрес почты и текст сообщения.','Check your email address and message.')
+  }else if(response.ok&&(await response.json()).ok===true){
+   delivered=true
+   feedbackHint.textContent=t('Спасибо! Сообщение доставлено в Telegram.','Thank you! Your message was delivered via Telegram.')
+  }else{
+   throw new Error()
+  }
+ }catch{
+  feedbackHint.textContent=t('Не удалось подтвердить отправку. Попробуйте ещё раз или напишите на почту.','Delivery wasn’t confirmed. Try again or send an email.')
+ }finally{
+  clearTimeout(timer)
+  sending=false
+  reply.readOnly=message.readOnly=false
+  submit.disabled=delivered
+  submit.textContent=delivered?t('Отправлено ✓','Sent ✓'):sendLabel
+  fallback.hidden=delivered
+  feedbackHint.scrollIntoView({block:'nearest'})
+ }
 }
 $('#copy-message').onclick=async()=>{
  const text=message.value
@@ -234,4 +279,4 @@ $('#copy-message').onclick=async()=>{
   copyStatus.textContent=t('Скопируйте текст из поля «Сообщение» вручную.','Copy the text from the Message field manually.')
  }
 }
-feedback.hidden=false
+feedback.hidden=!(preview||location.origin==='https://sweepy.nik-kov.com')

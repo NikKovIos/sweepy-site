@@ -37,7 +37,7 @@
     "description": "Бесплатная загрузка. Есть встроенные покупки."
   }
 }</script>
-<link rel="icon" href="../icon.png"><link rel="stylesheet" href="../style.css?v=13"><script defer src="../demo.js?v=9"></script><script defer src="../analytics.js?v=2"></script></head><body>
+<link rel="icon" href="../icon.png"><link rel="stylesheet" href="../style.css?v=14"><script defer src="../demo.js?v=10"></script><script defer src="../analytics.js?v=2"></script></head><body>
 
 <header><a class="brand" href="#"><img width="42" height="42" src="../icon.png" alt="">Sweepy</a>
 <nav><a href="#reviews">Отзывы</a><a href="#how">Как работает</a><a href="#pro">Pro</a><a href="#help">Помощь</a></nav>
@@ -108,12 +108,14 @@
 <p>Задайте вопрос, расскажите о проблеме или предложите идею для Sweepy.</p>
 <a href="mailto:sweepy_cleaner@inbox.ru">sweepy_cleaner@inbox.ru</a></div>
 <form class="ym-disable-keys" id="feedback" hidden>
-<label>Почта для ответа<input type="email" autocomplete="email" id="reply" required placeholder="you@example.com"></label>
-<label>Сообщение<textarea id="message" rows="5" required></textarea></label>
-<button type="submit" aria-describedby="feedback-hint">Отправить ↗</button>
-<small id="feedback-hint" role="status" data-next="Чтобы завершить отправку, нажмите «Отправить» в почтовом приложении.">Письмо откроется в вашем почтовом приложении.</small>
+<label>Почта для ответа<input type="email" autocomplete="email" id="reply" maxlength="254" required placeholder="you@example.com"></label>
+<label><span class="message-title">Сообщение<small id="feedback-count" aria-hidden="true">0 / 3000</small></span><textarea id="message" rows="5" maxlength="3000" required aria-describedby="feedback-count"></textarea></label>
+<input id="website" inert type="text" name="website" aria-hidden="true" tabindex="-1" autocomplete="off">
+<small id="feedback-privacy">Разработчик получит сообщение и ваш адрес электронной почты в Telegram.</small>
+<button type="submit" aria-describedby="feedback-privacy">Отправить</button>
+<small id="feedback-hint" role="status"></small>
 <div id="feedback-fallback" hidden>
-  <span>Почта не открылась?</span>
+  <a href="mailto:sweepy_cleaner@inbox.ru">Написать на почту</a>
   <button type="button" id="copy-message">Скопировать сообщение</button>
   <small id="copy-status" role="status"></small>
 </div>
