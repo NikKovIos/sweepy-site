@@ -98,7 +98,6 @@
   settings.addEventListener('close', applyChoice);
   byId('metrics-close').onclick = () => settings.close();
   byId('metrics-ok').onclick = () => choose('on');
-  byId('metrics-off').onclick = () => choose('off');
   toggle.onclick = () => choose(active ? 'off' : 'on');
   window.addEventListener('storage', event => {
     if (event.key === preference || event.key === null) applyChoice();

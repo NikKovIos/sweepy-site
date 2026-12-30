@@ -270,14 +270,18 @@ dialog button:hover{background:#ffffff15}
 /* Site analytics */
 footer .metrics-info{padding:10px 0}
 .metrics-info:hover,#metrics-settings a:hover{color:var(--mint)}
-#metrics-notice{grid-column:1/-1;width:min(100%,510px);margin:0 0 18px;padding:7px 4px 7px 14px;line-height:1.4;font-size:14px;color:#d4d8ea;background:#ffffff09;border:1px solid var(--line);border-radius:16px;text-align:left}
-#metrics-notice:not([hidden]){display:flex;align-items:center;gap:4px}
+#metrics-notice{grid-column:1/-1;width:min(100%,560px);margin:0 0 18px;padding:12px 14px 12px 18px;line-height:1.45;font-size:14px;color:#d4d8ea;background:#ffffff09;border:1px solid var(--line);border-radius:18px;text-align:left}
+#metrics-notice:not([hidden]){display:flex;align-items:center;gap:14px}
 .copy #metrics-notice{margin:22px 0 0}
-#metrics-notice p{flex:1;margin:0 5px 0 0;color:inherit;font:inherit;overflow-wrap:normal}
+#metrics-notice p{flex:1;min-width:0;margin:0;color:inherit;font:inherit;letter-spacing:-.018em;text-wrap:pretty}
 #metrics-notice .metrics-info,#metrics-settings a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
-#metrics-off,#metrics-toggle{padding:10px 14px;border-radius:12px;font-weight:600;background:#ffffff10;color:#f8f9ff;white-space:nowrap;min-height:42px}
-#metrics-ok{display:grid;place-items:center;min-width:42px;min-height:42px;border-radius:12px;color:#b9bfd7}
-#metrics-ok:hover,#metrics-off:hover,#metrics-toggle:hover{background:#ffffff1a;color:white}
+#metrics-notice .metrics-info{font-weight:550;letter-spacing:inherit;padding-block:3px;margin-block:-3px;text-decoration-color:#83f5cf88}
+#metrics-notice .metrics-info:hover{text-decoration-color:currentColor}
+#metrics-ok,#metrics-toggle{padding:10px 14px;border-radius:12px;font-weight:600;white-space:nowrap;min-height:44px}
+#metrics-ok{flex:none;min-width:66px;background:var(--mint);color:#0b211c;font-size:15px}
+#metrics-ok:hover{background:#a6ffdf}
+#metrics-toggle{background:#ffffff10;color:#f8f9ff}
+#metrics-toggle:hover{background:#ffffff1a;color:white}
 #reviews #metrics-notice,#contact #metrics-notice{margin:0}
 #metrics-settings{width:min(460px,94vw);padding:24px;line-height:1.5;color:#f8f9ff}
 #metrics-settings h2{margin:0 36px 16px 0;font-size:24px;line-height:1.3}
@@ -289,18 +293,13 @@ footer .metrics-info{padding:10px 0}
 #metrics-toggle[hidden]{display:none}
 #metrics-settings #metrics-warning{color:#ffd8a1;margin:14px 0 0}
 @media(max-width:1020px){
- #metrics-notice{font-size:13px;padding:6px 2px 6px 11px;gap:2px}
- #metrics-off{padding:8px 10px}
+ #metrics-notice{font-size:13px;padding:12px 12px 12px 14px}
+ #metrics-notice:not([hidden]){gap:12px}
+ #metrics-ok{min-width:54px;font-size:14px}
 }
 @media(max-width:780px){
- #metrics-notice:not([hidden]){gap:8px}
- #metrics-off{padding:0 4px;min-height:44px;background:none;color:var(--muted);font-weight:400;text-decoration:underline;text-underline-offset:3px}
- #metrics-ok{min-width:44px;min-height:44px}
  .copy #metrics-notice{margin:12px auto 0}
  .hero:has(#metrics-notice:not([hidden])){padding:12px 0}
  .hero:has(#metrics-notice:not([hidden])) .stage{margin-top:16px}
  .hero:has(#metrics-notice:not([hidden])) .phone{aspect-ratio:.55}
-}
-@media(max-width:360px){
- #metrics-notice{font-size:12px}
 }
